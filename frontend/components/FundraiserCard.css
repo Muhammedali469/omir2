@@ -6,6 +6,7 @@
   overflow: hidden;
   transition: all 0.3s ease;
   height: fit-content;
+  cursor: pointer;
 }
 
 .fundraiser-card:hover {
@@ -117,6 +118,239 @@
   border-top: 1px solid #e9ecef;
 }
 
+.btn-help {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.btn-help button {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+  width: 100%;
+  max-width: 200px;
+}
+
+.btn-help button:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+.btn-help button:active {
+  transform: translateY(0);
+}
+
+.completion-badge {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(40, 167, 69, 0.3);
+  animation: completionPulse 2s infinite;
+}
+
+@keyframes completionPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 2px 10px rgba(40, 167, 69, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.5);
+  }
+}
+
+/* Completed fundraiser card styles */
+.fundraiser-card.completed {
+  border: 2px solid #28a745;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fff9 100%);
+  position: relative;
+  overflow: visible;
+}
+
+.fundraiser-card.completed::before {
+  content: "✓";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #28a745;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+  z-index: 1;
+}
+
+.fundraiser-card.completed .progress-fill {
+  background: linear-gradient(90deg, #28a745, #20c997);
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+}
+
+.fundraiser-card.completed .current-amount {
+  color: #28a745;
+  font-weight: 700;
+}
+
+/* Donation Modal Styles */
+.donation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.donation-modal {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.donation-modal h3 {
+  color: #2c5aa0;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.donation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.donation-form label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 5px;
+}
+
+.donation-form input {
+  padding: 12px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  font-family: "Courier New", monospace;
+  text-align: center;
+  font-weight: 600;
+}
+
+.donation-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.donation-form input::placeholder {
+  color: #adb5bd;
+  font-family: inherit;
+}
+
+.donation-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.donation-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-donate {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+}
+
+.btn-donate:hover {
+  background: linear-gradient(135deg, #218838, #1e7e34);
+  transform: translateY(-1px);
+}
+
+.btn-donate:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-cancel {
+  background: #f8f9fa;
+  color: #495057;
+  border: 2px solid #dee2e6;
+}
+
+.btn-cancel:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.donation-success {
+  text-align: center;
+  color: #28a745;
+  font-weight: 600;
+  margin-top: 15px;
+  padding: 10px;
+  background: #d4edda;
+  border-radius: 8px;
+  border: 1px solid #c3e6cb;
+}
+
+.donation-error {
+  text-align: center;
+  color: #dc3545;
+  font-weight: 600;
+  margin-top: 15px;
+  padding: 10px;
+  background: #f8d7da;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .fundraiser-content {
@@ -135,5 +369,43 @@
   .card-number {
     font-size: 14px;
     padding: 6px 8px;
+  }
+
+  .btn-help button {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .donation-modal {
+    margin: 20px;
+    padding: 20px;
+    max-width: none;
+    width: calc(100% - 40px);
+  }
+
+  .donation-modal h3 {
+    font-size: 20px;
+  }
+
+  .donation-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .donation-buttons button {
+    width: 100%;
+  }
+
+  .completion-badge {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .fundraiser-card.completed::before {
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    top: -8px;
+    right: -8px;
   }
 }
