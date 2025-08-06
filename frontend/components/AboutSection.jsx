@@ -22,6 +22,7 @@ function AboutSection() {
               көрсетеміз
             </p>
           </div>
+          
 
           <div className="about-card">
             <div className="card-icon">👨‍👩‍👧‍👦</div>

@@ -292,7 +292,7 @@ function FundraiserEdit() {
           <div className="form-group">
             <label htmlFor="photo">Негізгі фото (өзгерту үшін)</label>
             <input
-              type="file"
+              type="file"п
               id="photo"
               name="photo"
               accept="image/*"
